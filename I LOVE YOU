@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te quiero mucho</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #c6b7ff, #9be7c4, #9bbcff);
+      color: #2b2b2b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.85);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 700px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #6a5acd;
+    }
+
+    .poem {
+      text-align: left;
+      white-space: pre-line;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-main {
+      background: #6a5acd;
+      color: white;
+    }
+
+    .btn-yes {
+      background: #7ed6a2;
+      color: #1f3d2b;
+    }
+
+    .btn-no {
+      background: #f3a6a6;
+      color: #5a1f1f;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 400px;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Te quiero mucho</h1>
+
+  <div class="poem">
+No es tu risa lo que más amo,
+aunque ilumina mis días grises;
+no es tu voz, aunque calma mis miedos.
+Es cómo eres cuando nadie mira:
+gentil con el mundo que te hiere,
+fuerte sin gritarlo,
+como un árbol que se dobla pero no se quiebra.
+Admiro esa bondad tuya que no pide aplausos,
+esa forma de perdonar sin rencor,
+de escuchar con el alma abierta,
+de hacer el bien como si fuera lo más natural.
+En los días en que el cielo se rompe sobre ti,
+cuando las palabras se me atoran en la garganta
+y no sé cómo decir "estoy aquí",
+simplemente me quedo.
+No prometo arreglarlo todo,
+solo prometo no irme.
+Porque tu luz no se apaga con la tormenta,
+y yo quiero ser el refugio callado
+donde puedas descansar,
+donde sepas, sin que lo diga,
+que te quiero por entero:
+por tu corazón valiente,
+por tu dulzura callada,
+por ser tú, simplemente tú.
+  </div>
+
+  <button class="btn-main" onclick="openModal()">😳 ¿Quieres ser mi sombra?</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2>¿Quieres ser mi sombra?</h2>
+    <p>No para seguirme,<br> sino para caminar juntos.</p>
+    <button class="btn-yes" onclick="yes()">💜 Sí</button>
+    <button class="btn-no" onclick="nope()">💔 No</button>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function yes() {
+    document.querySelector('.modal-content').innerHTML = `
+      <h2>💜</h2>
+      <p>
+      Entonces prometo quedarme,<br>
+      incluso cuando el mundo pese.<br><br>
+      Gracias por decir que sí.
+      </p>
+    `;
+  }
+
+  function nope() {
+    document.querySelector('.modal-content').innerHTML = `
+      <h2>🤍</h2>
+      <p>
+      Está bien.<br><br>
+      Aun así, te quiero mucho<br>
+      y me alegra que existas.
+      </p>
+    `;
+  }
+</script>
+
+</body>
+</html>
